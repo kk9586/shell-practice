@@ -5,7 +5,7 @@ Number=$1
 
 if [ $Number -ge 30 ]
  then
-   print "given number :: $Number is greater than 30 "
+    print "given number :: $Number is greater than 30 "
 else
-   print "Given number $Number is less than 30 " 
+    print "Given number $Number is less than 30 " 
 fi     
