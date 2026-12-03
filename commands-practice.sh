@@ -1,5 +1,5 @@
 #!/bin/bash
 
-folder=shell-script/kotesh
+#folder=shell-script/kotesh
 
-mkdir -p $folder
+#mkdir -p $folder
