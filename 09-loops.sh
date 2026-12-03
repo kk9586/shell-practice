@@ -22,7 +22,7 @@ CHECK_ROOT
 
 for package in $@
 do
-    dnf list install $package
+    dnf list installed $package
     if [ $? -ne 0 ] 
      then 
            echo "$package is not installed so...going to install"
