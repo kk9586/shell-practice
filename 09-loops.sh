@@ -12,9 +12,9 @@ fi
 VALIDATE(){
     if [ $1 -ne 0 ]
        then 
-           echo "$2 installation is failure...please check"
+           echo "$2 is failed...please check"
         else
-           echo "$2 is installed successfully"
+           echo "$2 is success"
     fi          
 }
 
@@ -23,11 +23,12 @@ CHECK_ROOT
 for package in $@
 do
     dnf list install $package
-    if [ $? -ne 0 ]
+    if [ $? -ne 0 ] 
        then 
            echo "$package is not installed so...going to install"
            dnf install $package -y
-           VALIDATE $1 $package 
+           VALIDATE $? "installing $package" 
     else
            echo "$package is already installed"
+    fi       
 done
