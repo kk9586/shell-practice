@@ -1,6 +1,12 @@
 USERID=$(id -u)
 echo "user id is $USERID"
 
+R="e\[31m"
+G="e\[32m"
+Y="e\[33m"
+N="e\[34m"
+
+
 CHECK_ROOT(){
 if [ $USERID -ne 0 ]
    then
@@ -15,15 +21,15 @@ VALIDATE(){
 
     if [ $1 -ne 0 ]
        then 
-           echo "$2 is failed...please check"
+           echo -e "$2 is $R failed...$N please check"
         else
-           echo "$2 is success"
+           echo -e "$2 is...$G success"
     fi          
 }
 
 USAGE(){
 
-    echo "USAGE:: sudo 09-loops.sh pack1 pack2"
+    echo -e "$R USAGE:: sudo 09-loops.sh pack1 pack2"
 }
 
 if [ $# -eq 0 ]
@@ -40,10 +46,10 @@ do
     dnf list installed $package
     if [ $? -ne 0 ] 
      then 
-           echo "$package is not installed so...going to install"
+           echo -e "$Y  $package is not installed so...going to install"
            dnf install $package -y
            VALIDATE $? "installing $package" 
     else
-           echo "$package is already installed"
+           echo -e "$G $package is already installed"
     fi       
 done
