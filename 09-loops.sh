@@ -24,7 +24,7 @@ for package in $@
 do
     dnf list install $package
     if [ $? -ne 0 ] 
-       then 
+     then 
            echo "$package is not installed so...going to install"
            dnf install $package -y
            VALIDATE $? "installing $package" 
