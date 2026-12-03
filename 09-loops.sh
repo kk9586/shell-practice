@@ -9,7 +9,13 @@ if [ $USERID -ne 0 ]
 fi
 }
 
+USAGE(){
+
+    echo "USAGE:: sudo 09-loops.sh pack1 pack2"
+}
+
 VALIDATE(){
+
     if [ $1 -ne 0 ]
        then 
            echo "$2 is failed...please check"
@@ -22,6 +28,11 @@ CHECK_ROOT
 
 for package in $@
 do
+    if [ $# -eq 0 ]
+    then 
+        USAGE
+    fi
+
     dnf list installed $package
     if [ $? -ne 0 ] 
      then 
