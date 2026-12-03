@@ -24,7 +24,7 @@ dnf list installed mysql
 if [ $? -ne 0 ]
    then 
    echo "mysql is not installed so...going to install"
-   dnf install mysql -y
+   dnf install mysqll -y
 VALIDATE $1 "installing mysql"
    
   # if [ $? -ne 0 ]
