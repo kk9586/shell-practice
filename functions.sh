@@ -12,9 +12,9 @@ fi
 VALIDATE(){
     if [ $1 -ne 0 ]
        then 
-           echo "mysql installation is failure...please check"
+           echo "$2 installation is failure...please check"
         else
-           echo "mysql is installed successfully"
+           echo "$2 is installed successfully"
     fi          
 }
 
@@ -25,7 +25,7 @@ if [ $? -ne 0 ]
    then 
    echo "mysql is not installed so...going to install"
    dnf install mysql -y
-VALIDATE $1 
+VALIDATE $1 "installing mysql"
    
   # if [ $? -ne 0 ]
   #    then
