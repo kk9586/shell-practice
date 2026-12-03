@@ -24,10 +24,10 @@ for package in $@
 do
     dnf list install $package
     if [ $? -ne 0 ]
-   then 
-   echo "$package is not installed so...going to install"
-   dnf install $package -y
-   VALIDATE $1 $package 
-   else
-   echo "$package is already installed"
+       then 
+           echo "$package is not installed so...going to install"
+           dnf install $package -y
+           VALIDATE $1 $package 
+    else
+           echo "$package is already installed"
 done
