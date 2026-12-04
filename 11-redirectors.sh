@@ -33,7 +33,7 @@ VALIDATE(){
 
     if [ $1 -ne 0 ]
        then 
-           echo -e "$2 is $R failed...$N please check" | &>>$log_file
+           echo -e "$2 is $R failed...$N please check" &>>$log_file
         else
            echo -e "$2 is...$G success"
     fi          
@@ -62,6 +62,6 @@ do
            dnf install $package -y
            VALIDATE $? "installing $package" 
     else
-           echo -e "$G $package is already installed $N" |&>>$log_file
+           echo -e "$G $package is already installed $N" &>>$log_file
     fi       
 done
