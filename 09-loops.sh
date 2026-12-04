@@ -1,3 +1,12 @@
+#!/bin/bash
+
+#this is for loop syntax with example
+#for i in {0..10}
+#do
+#  echo "$i"
+#done
+
+
 USERID=$(id -u)
 echo "user id is $USERID"
 
@@ -16,7 +25,6 @@ fi
 }
 
 
-
 VALIDATE(){
 
     if [ $1 -ne 0 ]
@@ -26,17 +34,6 @@ VALIDATE(){
            echo -e "$2 is...$G success"
     fi          
 }
-
-USAGE(){
-
-    echo -e "$R USAGE:: sudo 09-loops.sh pack1 pack2"
-}
-
-if [ $# -eq 0 ]
-    then 
-        USAGE
-    fi 
-
 
 CHECK_ROOT
 
