@@ -53,10 +53,10 @@ if [ $# -eq 0 ]
 
 CHECK_ROOT
 
-for package in $@
+for package in $@ 
 do
     
-    dnf list installed $package
+    dnf list installed $package &>>$package
     if [ $? -ne 0 ] 
      then 
            echo -e "$Y  $package is not installed so...going to install" &>>$log_file
