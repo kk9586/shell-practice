@@ -50,6 +50,7 @@ if [ $# -eq 0 ]
         USAGE
     fi 
 
+echo "script started executing at $(date)"
 
 CHECK_ROOT
 
