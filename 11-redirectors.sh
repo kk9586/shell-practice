@@ -1,5 +1,7 @@
 #!/bin/bash
 
+
+
 log_folder="/var/log/practice"
 script_name=$(echo $0 | cut -d "." -f1)
 timestamp=$(date +%Y-%m-%d/%H:%M:%S)
