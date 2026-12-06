@@ -1,17 +1,17 @@
 #!/bin/bash
 
-log_folder="/var/log/practice"
-script_name=$(echo $0 | cut -d "." -f1)
-timestamp=$(date +%Y-%m-%d/%H:%M:%S)
-log_file="$log_folder/$script_name-$timestamp.log"
-mkdir -p $logfolder
+#log_folder="/var/log/practice"
+#script_name=$(echo $0 | cut -d "." -f1)
+#timestamp=$(date +%Y-%m-%d/%H:%M:%S)
+#log_file="$log_folder/$script_name-$timestamp.log"
+#mkdir -p $logfolder
 
 
-#LOGS_FOLDER="/var/log/expense"
-#SCRIPT_NAME=$(echo $0 | cut -d "." -f1)
-#TIMESTAMP=$(date +%Y-%m-%d-%H-%M-%S)
-#LOG_FILE="$LOGS_FOLDER/$SCRIPT_NAME-$TIMESTAMP.log"
-#mkdir -p $LOGS_FOLDER
+log_folder="/var/log/expense"
+SCRIPT_NAME=$(echo $0 | cut -d "." -f1)
+TIMESTAMP=$(date +%Y-%m-%d-%H-%M-%S)
+LOG_FILE="$log_folder/$SCRIPT_NAME-$TIMESTAMP.log"
+mkdir -p $log_folder
 
 
 
@@ -39,9 +39,9 @@ VALIDATE(){
 
     if [ $1 -ne 0 ]
        then 
-           echo -e "$2 is $R failed...$N please check" &>>$log_file
+           echo -e "$2 is $R failed...$N please check" &>>$LOG_FILE
         else
-           echo -e "$2 is...$G success" &>>$log_file
+           echo -e "$2 is...$G success" &>>$LOG_FILE
     fi          
 }
 
@@ -64,10 +64,10 @@ do
     dnf list installed $package
     if [ $? -ne 0 ] 
      then 
-           echo -e "$Y  $package is not installed so...going to install" &>>$log_file
+           echo -e "$Y  $package is not installed so...going to install" &>>$LOG_FILE
            dnf install $package -y
            VALIDATE $? "installing $package" 
     else
-           echo -e "$G $package is already installed $N" &>>$log_file
+           echo -e "$G $package is already installed $N" &>>$LOG_FILE
     fi       
 done
