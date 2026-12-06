@@ -1,9 +1,9 @@
 #!/bin/bash
 
-logfolder="/var/log/practice"
-scriptname=$(echo $0 | cut -d "." -f1)
+log_folder="/var/log/practice"
+script_name=$(echo $0 | cut -d "." -f1)
 timestamp=$(date +%Y-%m-%d/%H:%M:%S)
-logfile="$log_folder/$scriptname-$timestamp.log"
+log_file="$log_folder/$script_name-$timestamp.log"
 mkdir -p $logfolder
 
 
@@ -39,9 +39,9 @@ VALIDATE(){
 
     if [ $1 -ne 0 ]
        then 
-           echo -e "$2 is $R failed...$N please check" &>>$logfile
+           echo -e "$2 is $R failed...$N please check" &>>$log_file
         else
-           echo -e "$2 is...$G success" &>>$logfile
+           echo -e "$2 is...$G success" &>>$log_file
     fi          
 }
 
@@ -64,10 +64,10 @@ do
     dnf list installed $package
     if [ $? -ne 0 ] 
      then 
-           echo -e "$Y  $package is not installed so...going to install" &>>$logfile
+           echo -e "$Y  $package is not installed so...going to install" &>>$log_file
            dnf install $package -y
            VALIDATE $? "installing $package" 
     else
-           echo -e "$G $package is already installed $N" &>>$logfile
+           echo -e "$G $package is already installed $N" &>>$log_file
     fi       
 done
