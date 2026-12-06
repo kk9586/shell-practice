@@ -70,6 +70,6 @@ do
            dnf install $package -y &>>$log_file
            VALIDATE $? "installing $package" 
     else
-           echo -e "$G $package is already installed $N" &>>$log_file
+           echo -e "$G $package is already installed $N nothing to do" &>>$log_file
     fi       
 done
