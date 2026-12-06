@@ -9,8 +9,8 @@
 
 log_folder="/var/log/expense"
 script_name=$(echo $0 | cut -d "." -f1)
-TIMESTAMP=$(date +%Y-%m-%d-%H-%M-%S)
-LOG_FILE="$log_folder/$script_name-$TIMESTAMP.log"
+timestamp=$(date +%Y-%m-%d-%H-%M-%S)
+LOG_FILE="$log_folder/$script_name-$timestamp.log"
 mkdir -p $log_folder
 
 
