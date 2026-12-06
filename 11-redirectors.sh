@@ -1,10 +1,10 @@
 #!/bin/bash
 
-log_folder="/var/log/practice"
+logfolder="/var/log/practice"
 scriptname=$(echo $0 | cut -d "." -f1)
 timestamp=$(date +%Y-%m-%d/%H:%M:%S)
 logfile="$log_folder/$scriptname-$timestamp.log"
-mkdir -p $log_folder
+mkdir -p $logfolder
 
 
 #LOGS_FOLDER="/var/log/expense"
