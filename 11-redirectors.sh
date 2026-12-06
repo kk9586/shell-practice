@@ -41,9 +41,9 @@ VALIDATE(){
 
     if [ $1 -ne 0 ]
        then 
-           echo -e "$2 is $R failed...$N please check" | tee -a $log_file
+           echo -e "$2 is $R failed...$N please check" &>>$log_file
         else
-           echo -e "$2 is...$G success" | tee -a $log_file
+           echo -e "$2 is...$G success" &>>$log_file
     fi          
 }
 
@@ -66,7 +66,7 @@ do
     dnf list installed $package
     if [ $? -ne 0 ] 
      then 
-           echo -e "$Y  $package is not installed so...going to install" | tee -a $log_file
+           echo -e "$Y  $package is not installed so...going to install" &>>$log_file
            dnf install $package -y
            VALIDATE $? "installing $package" 
     else
