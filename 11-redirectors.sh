@@ -66,7 +66,7 @@ do
     dnf list installed $package
     if [ $? -ne 0 ] 
      then 
-           echo -e "$Y  $package is not installed so...going to install" &>>$log_file
+           echo -e "$Y  $package is not installed so...going to install" tee -a $log_file
            dnf install $package -y
            VALIDATE $? "installing $package" 
     else
