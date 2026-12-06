@@ -23,7 +23,7 @@ N="\e[0m"
 CHECK_ROOT(){
 if [ $USERID -ne 0 ]
    then
-       echo "please run as root previleges" &>>$log_file
+       echo "please run as root previleges"| tee -a $log_file
        exit 1
 fi
 }
@@ -34,9 +34,9 @@ VALIDATE(){
 
     if [ $1 -ne 0 ]
        then 
-           echo -e "$2 is $R failed...$N please check" &>>$log_file
+           echo -e "$2 is $R failed...$N please check" | tee -a $log_file
         else
-           echo -e "$2 is...$G success" &>>$log_file
+           echo -e "$2 is...$G success" | tee -a $log_file
     fi          
 }
 
@@ -60,10 +60,10 @@ do
     dnf list installed $package &>>$package
     if [ $? -ne 0 ] 
      then 
-           echo -e "$Y  $package is not installed so...going to install" &>>$log_file
-           dnf install $package -y &>>$log_file
+           echo -e "$Y  $package is not installed so...going to install" | tee -a $log_file
+           dnf install $package -y | tee -a $log_file
            VALIDATE $? "installing $package" 
     else
-           echo -e "$G $package is already installed $N nothing to do" &>>$log_file
+           echo -e "$G $package is already installed $N nothing to do" | tee -a $log_file
     fi       
 done
