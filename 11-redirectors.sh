@@ -2,7 +2,7 @@
 
 
 
-log_folder="/var/log/practice"
+log_folder="/var/log/kotesh"
 script_name=$(echo $0 | cut -d "." -f1)
 timestamp=$(date +%Y-%m-%d/%H:%M:%S)
 log_file="$log_folder/$script_name-$timestamp.log"
