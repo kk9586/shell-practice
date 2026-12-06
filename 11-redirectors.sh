@@ -19,7 +19,7 @@ mkdir -p $log_folder
 
 
 USERID=$(id -u)
-echo "user id is $USERID"
+#echo "user id is $USERID"
 
 R="\e[31m"
 G="\e[32m"
@@ -30,7 +30,7 @@ N="\e[0m"
 CHECK_ROOT(){
 if [ $USERID -ne 0 ]
    then
-       echo "please run as root previleges"
+       echo "please run as root previleges" &>>$log_file
        exit 1
 fi
 }
@@ -67,9 +67,9 @@ do
     if [ $? -ne 0 ] 
      then 
            echo -e "$Y  $package is not installed so...going to install" &>>$log_file
-           dnf install $package -y
+           dnf install $package -y &>>$log_file
            VALIDATE $? "installing $package" 
     else
-           echo -e "$G $package is already installed $N"
+           echo -e "$G $package is already installed $N" &>>$log_file
     fi       
 done
